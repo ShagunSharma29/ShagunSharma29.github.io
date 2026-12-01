@@ -1,0 +1,22 @@
+{
+  "employees": 1200,
+  "leavers": 337,
+  "active": 863,
+  "attrition_rate_pct": 28.1,
+  "avg_tenure_yrs": 2.8,
+  "overtime_rate_pct": {
+    "Yes": 42.8,
+    "No": 21.0
+  },
+  "dept_rate_pct": {
+    "Engineering": 27.2,
+    "Customer Support": 36.8,
+    "Sales": 35.8,
+    "Data & Analytics": 18.9,
+    "Marketing": 29.9,
+    "Finance": 17.6,
+    "Human Resources": 19.6,
+    "Operations": 18.6
+  },
+  "top_exit_reason": "Better Compensation"
+}

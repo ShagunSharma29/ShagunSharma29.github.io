@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Attrition Dashboard · Shagun Sharma</title>
+  <meta name="description" content="Interactive web preview of an HR Employee Attrition dashboard designed in Power BI. Synthetic data for a fictional 1,200-person IT services company.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080D18'/%3E%3Crect x='10' y='10' width='12' height='12' rx='3' fill='%2335C6BE'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #080D18; --bg-surface: #101827; --bg-card: #151F30;
+      --text-primary: #F5F7FA; --text-secondary: #A6B1C2; --text-muted: rgba(166,177,194,.72);
+      --accent: #35C6BE; --accent-2: #648CFF; --risk: #F2A65A; --border: #273449;
+      --border-strong: rgba(166,177,194,.24); --accent-soft: rgba(53,198,190,.10);
+      --font-display: "Manrope", system-ui, sans-serif; --font-body: "Inter", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg-base); color: var(--text-secondary); font: 400 14px/1.5 var(--font-body); }
+    a { color: var(--accent); }
+    .wrap { max-width: 1360px; margin: 0 auto; padding: 20px 16px 48px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .back { font: 500 13px/1 var(--font-body); color: var(--text-secondary); text-decoration: none; }
+    .back:hover { color: var(--accent); }
+    .note { font: 400 11px/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted);
+            border: 1px dashed var(--border-strong); border-radius: 6px; padding: 6px 10px; }
+
+    /* report canvas */
+    .report { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .rhead { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 18px 20px; border-bottom: 1px solid var(--border);
+             background: linear-gradient(90deg, rgba(53,198,190,.10), transparent 60%); }
+    .rhead h1 { margin: 0; font: 700 20px/1.2 var(--font-display); color: var(--text-primary); letter-spacing: -.01em; }
+    .rhead p { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
+    .slicers { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
+    .slicer { display: flex; flex-direction: column; gap: 4px; }
+    .slicer label { font: 500 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+    .slicer select { appearance: none; min-width: 140px; padding: 7px 28px 7px 10px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23A6B1C2' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;
+      color: var(--text-primary); font: 400 13px/1.2 var(--font-body); }
+    .slicer select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .reset { align-self: flex-end; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--border-strong); background: none;
+             color: var(--text-secondary); font: 500 12px/1.2 var(--font-body); cursor: pointer; }
+    .reset:hover { color: var(--accent); border-color: var(--accent); }
+
+    .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; padding: 16px; }
+    .tile { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+    .tile h2 { margin: 0 0 10px; font: 600 13px/1.3 var(--font-body); color: var(--text-primary); }
+    .tile h2 small { font-weight: 400; color: var(--text-muted); }
+    .kpi { grid-column: span 12; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; padding: 0; background: none; border: 0; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .card .k { font: 500 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+    .card .v { margin-top: 8px; font: 700 28px/1 var(--font-display); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .card .s { margin-top: 6px; font-size: 12px; color: var(--text-muted); }
+    .card--hl .v { color: var(--risk); }
+    .s6 { grid-column: span 6; } .s4 { grid-column: span 4; } .s8 { grid-column: span 8; } .s5 { grid-column: span 5; } .s7 { grid-column: span 7; }
+    svg { display: block; width: 100%; height: auto; overflow: visible; }
+    svg text { font-family: var(--font-body); fill: var(--text-secondary); }
+    .bar { cursor: pointer; transition: opacity .15s; }
+    .bar:hover { opacity: .8; }
+    .insights ul { margin: 0; padding-left: 18px; }
+    .insights li { margin-bottom: 8px; }
+    .insights li::marker { color: var(--accent); }
+    .insights strong { color: var(--text-primary); font-weight: 600; }
+    .hint { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+    .foot { margin-top: 16px; font-size: 12px; color: var(--text-muted); }
+    #tip { position: fixed; pointer-events: none; z-index: 10; padding: 6px 9px; border-radius: 6px; background: #0B1220; border: 1px solid var(--border-strong);
+           color: var(--text-primary); font: 400 12px/1.4 var(--font-body); opacity: 0; transition: opacity .1s; white-space: nowrap; }
+
+    @media (max-width: 1023px) {
+      .kpi { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .s4, .s5, .s6, .s7, .s8 { grid-column: span 12; }
+    }
+    @media (max-width: 639px) {
+      .kpi { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .card .v { font-size: 22px; }
+      .slicers { margin-left: 0; width: 100%; }
+      .slicer { flex: 1 1 calc(50% - 10px); }
+      .slicer select { min-width: 0; width: 100%; }
+      .grid { padding: 10px; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="../../index.html#projects">← Back to portfolio</a>
+    <span class="note">Web preview of a Power BI report · synthetic data</span>
+  </div>
+
+  <main class="report" aria-labelledby="title">
+    <header class="rhead">
+      <div>
+        <h1 id="title">Employee Attrition Analysis</h1>
+        <p>Fictional IT services company · 5 offices · Jan 2024 – Dec 2025</p>
+      </div>
+      <div class="slicers" role="group" aria-label="Report filters">
+        <div class="slicer"><label for="f-dept">Department</label><select id="f-dept"></select></div>
+        <div class="slicer"><label for="f-loc">Location</label><select id="f-loc"></select></div>
+        <div class="slicer"><label for="f-gender">Gender</label><select id="f-gender"></select></div>
+        <div class="slicer"><label for="f-ot">Overtime</label><select id="f-ot"></select></div>
+        <button class="reset" id="reset" type="button">Clear filters</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="kpi" aria-label="Key metrics">
+        <div class="card"><div class="k">Employees</div><div class="v" id="k-emp">–</div><div class="s">on roll during period</div></div>
+        <div class="card"><div class="k">Leavers</div><div class="v" id="k-leave">–</div><div class="s" id="k-active">–</div></div>
+        <div class="card card--hl"><div class="k">Attrition rate</div><div class="v" id="k-rate">–</div><div class="s">leavers ÷ employees</div></div>
+        <div class="card"><div class="k">Avg tenure</div><div class="v" id="k-ten">–</div><div class="s">years</div></div>
+        <div class="card"><div class="k">Overtime share</div><div class="v" id="k-ot">–</div><div class="s">of employees</div></div>
+      </section>
+
+      <section class="tile s8"><h2>Leavers by month</h2><div id="c-trend"></div></section>
+      <section class="tile s4 insights"><h2>Key insights <small>· updates with filters</small></h2><ul id="insights"></ul></section>
+
+      <section class="tile s6"><h2>Attrition rate by department</h2><div id="c-dept"></div><p class="hint">Click a bar to filter the report.</p></section>
+      <section class="tile s6"><h2>Why people left <small>· leavers by exit reason</small></h2><div id="c-reason"></div></section>
+
+      <section class="tile s4"><h2>Attrition rate by tenure</h2><div id="c-tenure"></div></section>
+      <section class="tile s4"><h2>Overtime vs. no overtime</h2><div id="c-ot"></div></section>
+      <section class="tile s4"><h2>Attrition rate by job satisfaction</h2><div id="c-sat"></div></section>
+    </div>
+  </main>
+
+  <p class="foot">Data is synthetic, generated with fixed, documented patterns for portfolio purposes. Download the dataset, Power BI theme and DAX measures from the project's <a href="BUILD-GUIDE.md">build guide</a>.</p>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script src="data/dashboard-data.js"></script>
+<script>
+(function () {
+  const D = window.HR_DATA;
+  const C = Object.fromEntries(D.cols.map((c, i) => [c, i]));
+  const SNAP = new Date(D.snapshot);
+  const rows = D.rows.map(r => {
+    const hire = new Date(r[C.HireDate]);
+    const exit = r[C.ExitDate] ? new Date(r[C.ExitDate]) : null;
+    return {
+      dept: D.departments[r[C.DepartmentID]], loc: D.locations[r[C.LocationID]], gender: r[C.Gender],
+      ot: r[C.OverTime], left: !!exit, exit, reason: r[C.ExitReason], sat: r[C.JobSatisfaction],
+      tenure: ((exit || SNAP) - hire) / (365.25 * 864e5),
+    };
+  });
+
+  const COL = { accent: "#35C6BE", accent2: "#648CFF", risk: "#F2A65A", grid: "#273449", muted: "rgba(166,177,194,.72)" };
+  const filters = { dept: "All", loc: "All", gender: "All", ot: "All" };
+  const opts = { dept: Object.values(D.departments), loc: Object.values(D.locations), gender: ["Female", "Male", "Other"], ot: ["Yes", "No"] };
+  const ids = { dept: "f-dept", loc: "f-loc", gender: "f-gender", ot: "f-ot" };
+
+  for (const k in ids) {
+    const s = document.getElementById(ids[k]);
+    s.innerHTML = ["All", ...opts[k]].map(v => `<option>${v}</option>`).join("");
+    s.addEventListener("change", () => { filters[k] = s.value; render(); });
+  }
+  document.getElementById("reset").addEventListener("click", () => {
+    for (const k in filters) { filters[k] = "All"; document.getElementById(ids[k]).value = "All"; }
+    render();
+  });
+
+  const pct = (a, b) => b ? (100 * a / b) : 0;
+  const fmtPct = v => v.toFixed(1) + "%";
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+  // tooltip
+  const tip = document.getElementById("tip");
+  document.addEventListener("mousemove", e => {
+    const t = e.target.closest("[data-tip]");
+    if (!t) { tip.style.opacity = 0; return; }
+    tip.textContent = t.getAttribute("data-tip");
+    tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + "px";
+    tip.style.top = (e.clientY + 14) + "px"; tip.style.opacity = 1;
+  });
+
+  // ---- chart helpers (plain SVG) ----
+  function hbar(el, data, { fmt, color, onClick, max }) {
+    const W = Math.max(el.clientWidth, 300), rowH = 28, L = Math.min(150, W * .46), R = 52, H = data.length * rowH + 6;
+    const m = max || Math.max(...data.map(d => d.v), 1);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(el.previousElementSibling.textContent)}">`;
+    data.forEach((d, i) => {
+      const y = i * rowH + 4, w = (W - L - R) * d.v / m;
+      const c = typeof color === "function" ? color(d) : color;
+      s += `<text x="${L - 10}" y="${y + 15}" text-anchor="end" font-size="12">${esc(d.k)}</text>`;
+      s += `<rect class="${onClick ? "bar" : ""}" data-k="${esc(d.k)}" data-tip="${esc(d.k)}: ${d.tip || fmt(d.v)}" x="${L}" y="${y + 3}" width="${Math.max(w, 1)}" height="${rowH - 10}" rx="3" fill="${c}" opacity="${d.dim ? .35 : 1}"/>`;
+      s += `<text x="${L + w + 6}" y="${y + 15}" font-size="12" style="fill:#F5F7FA">${fmt(d.v)}</text>`;
+    });
+    el.innerHTML = s + "</svg>";
+    if (onClick) el.querySelectorAll(".bar").forEach(b => b.addEventListener("click", () => onClick(b.dataset.k)));
+  }
+
+  function vbar(el, data, { fmt, color, H = 190, showVals = true, labelEvery = 1 }) {
+    const W = Math.max(el.clientWidth, 260), T = 18, B = 26, L = 8, R = 8;
+    const m = Math.max(...data.map(d => d.v), 1);
+    const slot = (W - L - R) / data.length, bw = Math.min(slot * .62, 56);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(el.previousElementSibling.textContent)}">`;
+    s += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="${COL.grid}"/>`;
+    data.forEach((d, i) => {
+      const h = (H - T - B) * d.v / m, x = L + slot * i + (slot - bw) / 2, y = H - B - h;
+      const c = typeof color === "function" ? color(d, i) : color;
+      s += `<rect data-tip="${esc(d.full || d.k)}: ${d.tip || fmt(d.v)}" x="${x}" y="${y}" width="${bw}" height="${Math.max(h, 1)}" rx="3" fill="${c}"/>`;
+      if (showVals) s += `<text x="${x + bw / 2}" y="${y - 5}" text-anchor="middle" font-size="12" style="fill:#F5F7FA">${fmt(d.v)}</text>`;
+      if (i % labelEvery === 0) s += `<text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle" font-size="11">${esc(d.k)}</text>`;
+    });
+    el.innerHTML = s + "</svg>";
+  }
+
+  function render() {
+    const f = rows.filter(r =>
+      (filters.dept === "All" || r.dept === filters.dept) && (filters.loc === "All" || r.loc === filters.loc) &&
+      (filters.gender === "All" || r.gender === filters.gender) && (filters.ot === "All" || r.ot === filters.ot));
+    const leavers = f.filter(r => r.left);
+    const rate = pct(leavers.length, f.length);
+
+    // KPIs
+    document.getElementById("k-emp").textContent = f.length.toLocaleString("en-IN");
+    document.getElementById("k-leave").textContent = leavers.length.toLocaleString("en-IN");
+    document.getElementById("k-active").textContent = (f.length - leavers.length).toLocaleString("en-IN") + " still active";
+    document.getElementById("k-rate").textContent = fmtPct(rate);
+    document.getElementById("k-ten").textContent = f.length ? (f.reduce((a, r) => a + r.tenure, 0) / f.length).toFixed(1) : "–";
+    document.getElementById("k-ot").textContent = fmtPct(pct(f.filter(r => r.ot === "Yes").length, f.length));
+
+    // Trend: 24 months
+    const months = [];
+    for (let y = 2024; y <= 2025; y++) for (let m = 0; m < 12; m++) months.push({ y, m });
+    const MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const trend = months.map(({ y, m }) => ({
+      k: MN[m] + (m === 0 ? " " + String(y).slice(2) : ""), full: MN[m] + " " + y,
+      v: leavers.filter(r => r.exit.getFullYear() === y && r.exit.getMonth() === m).length,
+    }));
+    const tw = document.getElementById("c-trend").clientWidth;
+    vbar(document.getElementById("c-trend"), trend, {
+      fmt: v => String(v), H: 210, labelEvery: tw < 560 ? 6 : tw < 900 ? 3 : 1, showVals: tw >= 640,
+      color: d => /^(Apr|May|Jun)/.test(d.k) ? COL.risk : COL.accent, });
+
+    // Department (ignores dept filter so you can compare; highlights selected)
+    const base = rows.filter(r => (filters.loc === "All" || r.loc === filters.loc) &&
+      (filters.gender === "All" || r.gender === filters.gender) && (filters.ot === "All" || r.ot === filters.ot));
+    const dept = Object.values(D.departments).map(k => {
+      const g = base.filter(r => r.dept === k);
+      return { k, v: pct(g.filter(r => r.left).length, g.length), tip: `${fmtPct(pct(g.filter(r => r.left).length, g.length))} (${g.filter(r => r.left).length} of ${g.length})`,
+               dim: filters.dept !== "All" && filters.dept !== k };
+    }).sort((a, b) => b.v - a.v);
+    const avg = pct(base.filter(r => r.left).length, base.length);
+    hbar(document.getElementById("c-dept"), dept, {
+      fmt: fmtPct, color: d => d.v > avg ? COL.risk : COL.accent2,
+      onClick: k => { filters.dept = filters.dept === k ? "All" : k; document.getElementById("f-dept").value = filters.dept; render(); } });
+
+    // Exit reasons
+    const reasons = {};
+    leavers.forEach(r => reasons[r.reason] = (reasons[r.reason] || 0) + 1);
+    const rs = Object.entries(reasons).map(([k, v]) => ({ k, v, tip: `${v} leavers (${fmtPct(pct(v, leavers.length))})` })).sort((a, b) => b.v - a.v);
+    if (rs.length) hbar(document.getElementById("c-reason"), rs, { fmt: v => String(v), color: COL.accent });
+    else document.getElementById("c-reason").innerHTML = "<p>No leavers for this selection.</p>";
+
+    // Tenure bands
+    const bands = [["< 1 yr", 0, 1], ["1–2", 1, 2], ["2–4", 2, 4], ["4–6", 4, 6], ["6+ yrs", 6, 99]];
+    vbar(document.getElementById("c-tenure"), bands.map(([k, a, b]) => {
+      const g = f.filter(r => r.tenure >= a && r.tenure < b);
+      return { k, v: pct(g.filter(r => r.left).length, g.length), tip: `${g.filter(r => r.left).length} of ${g.length}` };
+    }), { fmt: v => v.toFixed(0) + "%", color: (d, i) => i < 2 ? COL.risk : COL.accent });
+
+    // Overtime
+    const otd = ["Yes", "No"].map(k => {
+      const g = f.filter(r => r.ot === k);
+      return { k: k === "Yes" ? "Overtime" : "No overtime", v: pct(g.filter(r => r.left).length, g.length), tip: `${g.filter(r => r.left).length} of ${g.length}` };
+    });
+    vbar(document.getElementById("c-ot"), otd, { fmt: v => v.toFixed(1) + "%", color: (d, i) => i === 0 ? COL.risk : COL.accent });
+
+    // Satisfaction
+    const satL = { 1: "1 · Low", 2: "2", 3: "3", 4: "4 · High" };
+    vbar(document.getElementById("c-sat"), [1, 2, 3, 4].map(s => {
+      const g = f.filter(r => r.sat === s);
+      return { k: satL[s], v: pct(g.filter(r => r.left).length, g.length), tip: `${g.filter(r => r.left).length} of ${g.length}` };
+    }), { fmt: v => v.toFixed(0) + "%", color: (d, i) => i < 2 ? COL.risk : COL.accent });
+
+    // Insights (computed, not hard-coded)
+    const ins = [];
+    if (f.length < 20) ins.push("Selection is too small for reliable insights — widen the filters.");
+    else {
+      const [o1, o2] = otd;
+      if (o1.v && o2.v) ins.push(`Staff working <strong>overtime</strong> leave at <strong>${(o1.v / o2.v).toFixed(1)}×</strong> the rate of those who don't (${fmtPct(o1.v)} vs ${fmtPct(o2.v)}).`);
+      const early = f.filter(r => r.tenure < 2), late = f.filter(r => r.tenure >= 2);
+      ins.push(`<strong>${fmtPct(pct(early.filter(r => r.left).length, early.length))}</strong> of employees in their <strong>first 2 years</strong> left, vs ${fmtPct(pct(late.filter(r => r.left).length, late.length))} after that.`);
+      if (rs.length) ins.push(`Top exit reason: <strong>${esc(rs[0].k)}</strong> (${fmtPct(pct(rs[0].v, leavers.length))} of leavers).`);
+      if (filters.dept === "All") ins.push(`<strong>${esc(dept[0].k)}</strong> has the highest attrition at <strong>${fmtPct(dept[0].v)}</strong>, vs ${fmtPct(avg)} overall.`);
+      const lowSat = f.filter(r => r.sat <= 2), hiSat = f.filter(r => r.sat >= 3);
+      ins.push(`Low job satisfaction (1–2) → ${fmtPct(pct(lowSat.filter(r => r.left).length, lowSat.length))} attrition vs ${fmtPct(pct(hiSat.filter(r => r.left).length, hiSat.length))} for satisfied staff.`);
+    }
+    document.getElementById("insights").innerHTML = ins.map(t => `<li>${t}</li>`).join("");
+  }
+
+  render();
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+})();
+</script>
+</body>
+</html>
