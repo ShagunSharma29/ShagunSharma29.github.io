@@ -1,0 +1,42 @@
+{
+  "name": "Portfolio Dark Teal",
+  "dataColors": ["#35C6BE", "#648CFF", "#F2A65A", "#A78BFA", "#F472B6", "#4ADE80", "#FACC15", "#94A3B8"],
+  "background": "#101827",
+  "foreground": "#F5F7FA",
+  "tableAccent": "#35C6BE",
+  "good": "#35C6BE",
+  "neutral": "#648CFF",
+  "bad": "#F2A65A",
+  "maximum": "#F2A65A",
+  "center": "#648CFF",
+  "minimum": "#35C6BE",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#F5F7FA" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#F5F7FA" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#A6B1C2" },
+    "callout": { "fontFace": "Segoe UI Bold", "fontSize": 28, "color": "#F5F7FA" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#151F30" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#273449" } }, "radius": 10 }],
+        "visualHeader": [{ "foreground": { "solid": { "color": "#A6B1C2" } }, "background": { "solid": { "color": "#151F30" } } }],
+        "title": [{ "show": true, "fontColor": { "solid": { "color": "#F5F7FA" } }, "fontSize": 12 }],
+        "dropShadow": [{ "show": false }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#101827" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#080D18" } } }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [{ "fontColor": { "solid": { "color": "#F5F7FA" } }, "background": { "solid": { "color": "#151F30" } } }],
+        "header": [{ "fontColor": { "solid": { "color": "#A6B1C2" } } }]
+      }
+    }
+  }
+}

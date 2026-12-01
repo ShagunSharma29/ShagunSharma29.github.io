@@ -469,6 +469,7 @@
     .proj__links { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
 
 
+    .feature + .feature { margin-top: 32px; }
     .more { display: flex; justify-content: center; margin-top: 40px; }
 
     @media (max-width: 1023px) {
@@ -774,7 +775,7 @@
         <header class="section-head reveal">
           <span class="label">03 — Featured Projects</span>
           <h2 class="h2" id="projects-title">Selected <span class="accent">work.</span></h2>
-          <p class="lead">Applied machine learning and NLP — from representation and modelling to evaluation.</p>
+          <p class="lead">Applied machine learning, NLP and business analytics — from data modelling to insight.</p>
         </header>
 
         <!-- Featured project -->
@@ -831,6 +832,62 @@
                 <svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub
                 <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="visually-hidden">(opens in new tab)</span>
               </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Power BI HR attrition dashboard -->
+        <article class="card feature reveal" aria-labelledby="p2-title">
+          <figure class="cover cover--image">
+            <!-- Generated from the dataset by projects/hr-attrition/make_cover.py. Swap for a real Power BI screenshot once the .pbix is built. -->
+            <img src="assets/project-hr-attrition.svg" width="1600" height="1000" loading="lazy"
+                 alt="Employee attrition dashboard: 1,200 employees, 337 leavers, 28.1% attrition rate, with bar charts of attrition by department and leavers by month.">
+            <figcaption class="cover__tag"><span class="cover__org">HR Analytics</span><span class="cover__note">Synthetic data</span></figcaption>
+          </figure>
+
+          <div class="proj">
+            <span class="label accent">Power BI · Business Analytics</span>
+            <h3 class="h3" id="p2-title" style="margin-top:var(--space-3)">Employee Attrition Dashboard</h3>
+            <p class="proj__meta small mono"><span>Personal project</span><span>1,200 employees</span><span>Jan 2024 – Dec 2025</span></p>
+            <p class="proj__summary">An HR analytics dashboard that helps leadership see <strong>who is leaving, from where, and why</strong>. It tracks headcount, leavers and attrition rate, then breaks attrition down by department, tenure, overtime and job satisfaction to show where to act first.</p>
+
+            <div class="proj__block">
+              <span class="label">Approach</span>
+              <ul class="steps">
+                <li>Star-schema model: employee fact table with department, location and date dimensions</li>
+                <li>DAX measures for attrition rate, leavers, average tenure and overtime risk</li>
+                <li>Interactive report with slicers, cross-filtering and auto-updating insights</li>
+              </ul>
+              <details class="disclosure">
+                <summary><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>Show key findings</summary>
+                <ol>
+                  <li>Overall attrition was 28.1% over two years (337 of 1,200 employees).</li>
+                  <li>Employees working overtime left at 2× the rate of others (42.8% vs 21.0%).</li>
+                  <li>Customer Support (36.8%) and Sales (35.8%) had the highest attrition.</li>
+                  <li>Early-tenure staff (under 2 years) were the most likely to leave.</li>
+                  <li>Better compensation was the top exit reason (30% of leavers).</li>
+                </ol>
+              </details>
+            </div>
+
+            <div class="proj__block">
+              <span class="label">Key metrics</span>
+              <ul class="chips"><li class="chip chip--metric">Attrition Rate</li><li class="chip chip--metric">Avg Tenure</li><li class="chip chip--metric">Overtime Risk</li></ul>
+            </div>
+
+            <div class="proj__block">
+              <span class="label">Technologies</span>
+              <ul class="chips">
+                <li class="chip chip--tech">Power BI</li><li class="chip chip--tech">DAX</li><li class="chip chip--tech">Power Query</li>
+                <li class="chip chip--tech">Data Modelling</li><li class="chip chip--tech">Python</li>
+              </ul>
+            </div>
+
+            <div class="proj__links">
+              <a class="btn btn--secondary" href="projects/hr-attrition/dashboard.html">
+                Explore the dashboard<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+              <a class="btn btn--text" href="projects/hr-attrition/data/employees.csv" download>Download dataset</a>
             </div>
           </div>
         </article>
