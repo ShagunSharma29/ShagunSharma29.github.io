@@ -28,8 +28,17 @@
   <meta property="og:title" content="Shagun Sharma — Data Science & Analytics Professional">
   <meta property="og:description" content="Transforming Data into Insights, Intelligence and Impact.">
   <meta property="og:type" content="website">
-  <!-- Favicon: teal square mark (placeholder until assets/favicon.svg is supplied) -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080D18'/%3E%3Crect x='10' y='10' width='12' height='12' rx='3' fill='%2335C6BE'/%3E%3C/svg%3E">
+  <meta property="og:url" content="https://shagunsharma29.github.io/">
+  <meta property="og:site_name" content="Shagun Sharma">
+  <meta property="og:image" content="https://shagunsharma29.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Shagun Sharma — Data Science &amp; Analytics Professional, portfolio preview card">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://shagunsharma29.github.io/assets/og-image.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -752,7 +761,7 @@
               <div class="portrait__frame">
                 <img src="assets/profile.jpg" alt="Portrait of Shagun Sharma" width="503" height="896" fetchpriority="high">
               </div>
-              <figcaption class="portrait__caption">India</figcaption>
+              <figcaption class="portrait__caption">Gurgaon, India</figcaption>
             </figure>
           </div>
         </div>
@@ -782,7 +791,7 @@
             <div class="glance__row"><dt class="label">Focus</dt><dd>Data Science · ML · NLP · Analytics</dd></div>
             <div class="glance__row"><dt class="label">Foundation</dt><dd>M.Sc. Mathematics &amp; Data Science, HBTU (2025)</dd></div>
             <div class="glance__row"><dt class="label">Research</dt><dd>CAIR, DRDO — NLP</dd></div>
-            <div class="glance__row"><dt class="label">Based in</dt><dd>India</dd></div>
+            <div class="glance__row"><dt class="label">Based in</dt><dd>Gurgaon, Haryana, India</dd></div>
           </dl>
         </aside>
       </div>
@@ -899,7 +908,61 @@
           </div>
         </article>
 
-        <!-- Project 2: Power BI HR attrition dashboard -->
+        <!-- Project 2: Sentiment analysis (M.Sc. capstone, team of two) -->
+        <article class="card feature reveal" aria-labelledby="p3-title">
+          <figure class="cover cover--image">
+            <!-- Illustrative pipeline diagram; metrics are from the capstone report. -->
+            <img src="assets/project-sentiment-analysis.svg" width="1600" height="1000" loading="lazy"
+                 alt="Diagram of the sentiment pipeline: tweets are cleaned and tokenized, classified by a fine-tuned DistilBERT model into positive, neutral or negative; 85.20% validation accuracy and 0.85 macro F1.">
+            <figcaption class="cover__tag"><span class="cover__org">M.Sc. Capstone · HBTU Kanpur</span><span class="cover__note">Illustrative diagram</span></figcaption>
+          </figure>
+
+          <div class="proj">
+            <span class="label accent">NLP · Deep Learning</span>
+            <h3 class="h3" id="p3-title" style="margin-top:var(--space-3);overflow-wrap:anywhere">Sentiment-analysis-using-fined-tuned-DistilBERT-model</h3>
+            <p class="proj__meta small mono"><span>M.Sc. capstone</span><span>Team of 2</span><span>2024 – 2025</span></p>
+            <p class="proj__summary">A transformer-based sentiment classifier that reads noisy social-media text and labels it <strong>positive, neutral or negative</strong> — the kind of signal businesses use to track brand reputation and customer satisfaction in real time.</p>
+
+            <div class="proj__block">
+              <span class="label">Approach</span>
+              <ul class="steps">
+                <li>Cleaned a large set of auto-labelled tweets: URLs, mentions, special characters, contractions and emojis</li>
+                <li>Fine-tuned DistilBERT with PyTorch and Hugging Face Transformers on a 90 / 10 train–validation split</li>
+                <li>Deployed the model in a Flask web app for real-time sentiment prediction</li>
+              </ul>
+              <details class="disclosure">
+                <summary><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>Show results</summary>
+                <ol>
+                  <li>85.20% validation accuracy.</li>
+                  <li>Macro-averaged precision, recall and F1 of 0.85, balanced across all three classes.</li>
+                  <li>Very little confusion between positive and negative; most errors fall between neutral and positive.</li>
+                </ol>
+              </details>
+            </div>
+
+            <div class="proj__block">
+              <span class="label">Results</span>
+              <ul class="chips"><li class="chip chip--metric">85.20% Accuracy</li><li class="chip chip--metric">0.85 Macro F1</li></ul>
+            </div>
+
+            <div class="proj__block">
+              <span class="label">Technologies</span>
+              <ul class="chips">
+                <li class="chip chip--tech">Python</li><li class="chip chip--tech">PyTorch</li><li class="chip chip--tech">Hugging Face</li>
+                <li class="chip chip--tech">DistilBERT</li><li class="chip chip--tech">Scikit-learn</li><li class="chip chip--tech">Flask</li>
+              </ul>
+            </div>
+
+            <div class="proj__links">
+              <a class="btn btn--secondary" href="https://github.com/kareena15/Sentiment-analysis-using-fined-tuned-DistilBERT-model" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg>View team repo on GitHub
+                <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="visually-hidden">(opens in new tab)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Power BI HR attrition dashboard -->
         <article class="card feature reveal" aria-labelledby="p2-title">
           <figure class="cover cover--image">
             <!-- Generated from the dataset by projects/hr-attrition/make_cover.py. Swap for a real Power BI screenshot once the .pbix is built. -->
@@ -978,7 +1041,7 @@
               <h3 class="h3">Data Science Instructor</h3>
               <span class="role__date mono">Oct 2026 – Present</span>
             </div>
-            <p class="role__org">upGrad</p>
+            <p class="role__org">upGrad · Gurgaon</p>
             <ul class="role__list">
               <li>Technical instruction in Data Science concepts.</li>
               <li>Python, SQL, statistics and machine learning.</li>
@@ -999,31 +1062,63 @@
               <h3 class="h3">Head of Department</h3>
               <span class="role__date mono">Jun 2025 – Jun 2026</span>
             </div>
-            <p class="role__org">Ved Prep Academy</p>
+            <p class="role__org">Ved Prep Maths Academy · Noida</p>
             <ul class="role__list">
               <li>Delivered classroom and online instruction for CSIR-NET, IIT JAM, and GATE Data Science &amp; Artificial Intelligence (GATE DA), covering advanced Mathematics, Statistics, and Data Science foundations.</li>
               <li>Taught Linear Algebra, Probability, Statistics, Calculus, Optimization, and ML fundamentals, while mentoring learners through problem solving, assessments, and doubt-solving sessions.</li>
             </ul>
             <ul class="chips"><li class="chip">Linear Algebra</li><li class="chip">Probability</li><li class="chip">Optimization</li><li class="chip">ML Fundamentals</li></ul>
+            <div class="role__links">
+              <a class="btn btn--text" href="https://www.youtube.com/watch?v=wveIqijpG-k" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Watch live class lecture<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="visually-hidden">(opens in new tab)</span>
+              </a>
+            </div>
           </li>
 
           <li class="role reveal">
             <span class="role__node" aria-hidden="true"></span>
             <div class="role__head">
-              <h3 class="h3">Research Experience</h3>
+              <h3 class="h3">Online Educator</h3>
+              <span class="role__date mono">Jan 2025 – Jun 2025</span>
+            </div>
+            <p class="role__org">Physics Wallah (PW) · Noida</p>
+            <ul class="role__list">
+              <li>Focused on quantitative concept delivery, analytical problem solving, communication, learner engagement and assessment design.</li>
+            </ul>
+            <ul class="chips"><li class="chip">Quantitative Aptitude</li><li class="chip">Problem Solving</li><li class="chip">Assessment Design</li></ul>
+          </li>
+
+          <li class="role reveal">
+            <span class="role__node" aria-hidden="true"></span>
+            <div class="role__head">
+              <h3 class="h3">NLP Research Trainee</h3>
               <span class="role__date mono">Jun 2024 – Jul 2024</span>
             </div>
             <p class="role__org">Centre for Artificial Intelligence &amp; Robotics (CAIR), DRDO · Bengaluru</p>
             <ul class="role__list">
-              <li>Worked on NLP and document representation.</li>
-              <li>Explored different text vectorization techniques.</li>
-              <li>Applied dimensionality reduction and clustering.</li>
-              <li>Evaluated clustering quality using statistical metrics.</li>
+              <li>Selected as a student research trainee at DRDO's AI &amp; Robotics lab, working on “Experiments towards comparing Document Clustering Methods”.</li>
+              <li>Built an end-to-end NLP document clustering pipeline in Python: text preprocessing, tokenization, vector representation, word embeddings, similarity analysis and unsupervised clustering.</li>
+              <li>Compared Bag of Words, TF-IDF, Word2Vec and GloVe representations, using word embeddings and similarity measures to capture semantic relationships between documents.</li>
+              <li>Evaluated clustering quality with Silhouette Score and Davies-Bouldin Index.</li>
             </ul>
             <ul class="chips"><li class="chip">NLP</li><li class="chip">Word Embeddings</li><li class="chip">PCA</li><li class="chip">K-Means</li></ul>
             <div class="role__links">
               <a class="btn btn--text" href="#projects">See project<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
+          </li>
+
+          <li class="role reveal">
+            <span class="role__node" aria-hidden="true"></span>
+            <div class="role__head">
+              <h3 class="h3">Subject Matter Expert – Advanced Mathematics &amp; Statistics</h3>
+              <span class="role__date mono">Mar 2023 – Apr 2025</span>
+            </div>
+            <p class="role__org">Chegg India · Remote</p>
+            <ul class="role__list">
+              <li>Solved complex problems in advanced Statistics, Probability, Regression, and Linear Algebra, the mathematical foundations of Data Science and ML.</li>
+              <li>Wrote clear, step-by-step solutions in LaTeX, making difficult mathematical concepts easier for learners to follow.</li>
+            </ul>
+            <ul class="chips"><li class="chip">Statistics</li><li class="chip">Regression</li><li class="chip">Linear Algebra</li><li class="chip">LaTeX</li></ul>
           </li>
         </ol>
       </div>
